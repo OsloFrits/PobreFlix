@@ -65,10 +65,12 @@ def montar_tabela(titulos, minha_lista):
 
 ORDENS = ["Título (A-Z)", "Mais recentes", "Mais antigos", "Filmes mais longos", "Séries com mais temporadas"]
 
+
 def buscar_por_titulo(titulos, busca):
     """Devolve só os títulos que contêm o texto buscado (sem diferenciar maiúsculas)."""
     busca = busca.lower().strip()
     return [titulo for titulo in titulos if busca in titulo["titulo"].lower()]
+
 
 def listar_generos(titulos):
     """Devolve os gêneros que aparecem nos dados, sem repetição e em ordem alfabética.
@@ -81,11 +83,13 @@ def listar_generos(titulos):
             generos.add(genero)
     return sorted(generos)
 
+
 def filtrar_por_genero(titulos, genero):
     """Devolve só os títulos do gênero escolhido. Com "Todos", devolve todos."""
     if genero == "Todos":
         return titulos
     return [titulo for titulo in titulos if genero in titulo["generos"]]
+
 
 def listar_tipos(titulos):
     """Devolve os tipos que aparecem nos dados ("Filme", "Série"), sem repetição."""
@@ -94,11 +98,13 @@ def listar_tipos(titulos):
         tipos.add(titulo["tipo"])
     return sorted(tipos)
 
+
 def filtrar_por_tipo(titulos, tipo):
     """Devolve só os títulos do tipo escolhido. Com "Todos", devolve todos."""
     if tipo == "Todos":
         return titulos
     return [titulo for titulo in titulos if titulo["tipo"] == tipo]
+
 
 def calcular_faixa_duracao(titulos):
     """Devolve a menor e a maior duração dos filmes, em uma tupla: (menor, maior)."""
@@ -112,10 +118,12 @@ def calcular_faixa_duracao(titulos):
             maior = valor
     return menor, maior
 
+
 def filtrar_por_duracao(titulos, minimo, maximo):
     """Mantém os filmes com duração entre mínimo e máximo. Séries não são afetadas."""
     return [titulo for titulo in titulos
             if titulo["tipo"] == "Série" or minimo <= titulo["minutos"] <= maximo]
+
 
 def ordenar_titulos(titulos, ordem):
     """Devolve uma NOVA lista com os títulos na ordem escolhida (sorted + lambda)."""
